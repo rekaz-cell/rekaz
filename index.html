@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>برنامج رِكاز لتأهيل طالبة العلم</title>
+<meta name="description" content="برنامج رِكاز لتأهيل طالبة العلم — برنامج إقامي مكثف بمركز الشيخة سلوى السبكي لتحفيظ القرآن الكريم، أم درمان.">
+<link rel="icon" href="assets/rekaz-logo.jpg">
+<style>
+:root{
+  --gold:#c9a227; --gold-2:#e6c65c; --gold-soft:#f7ecc8;
+  --ink:#33373d; --grey:#5b6068; --line:#e7e2d2; --bg:#fffdf7; --card:#ffffff;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.9}
+h1,h2,h3{font-family:Georgia,"Traditional Arabic",serif;line-height:1.5;margin:0 0 .4em}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;background:rgba(255,253,247,.95);border-bottom:1px solid var(--line);z-index:10}
+.nav{display:flex;align-items:center;gap:14px;padding:10px 0}
+.nav img{width:52px;height:52px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.nav b{font-size:1.15rem}
+.nav span{display:block;color:var(--grey);font-size:.85rem;line-height:1.4}
+.nav .sp{flex:1}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#2c2405;
+  padding:10px 26px;border-radius:999px;text-decoration:none;font-weight:700;border:0;cursor:pointer;font-size:1rem}
+.btn:hover{filter:brightness(1.05)}
+.btn.ghost{background:#fff;border:1.5px solid var(--gold);color:#7a5f10}
+.hero{text-align:center;padding:44px 0 30px;position:relative}
+.hero::before,.hero::after{content:"";position:absolute;width:90px;height:90px;pointer-events:none}
+.hero::before{top:14px;inset-inline-start:6px;border-top:10px solid var(--grey);border-inline-start:10px solid var(--grey)}
+.hero::after{bottom:6px;inset-inline-end:6px;border-bottom:10px solid var(--gold-2);border-inline-end:10px solid var(--gold-2)}
+.hero img{width:min(340px,78vw);border-radius:18px}
+.hero h1{font-size:clamp(1.7rem,5vw,2.6rem);margin-top:18px}
+.hero p{max-width:720px;margin:0 auto 20px;color:var(--grey);font-size:1.08rem}
+.badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0 26px}
+.badge{background:var(--gold-soft);border:1px solid var(--line);border-radius:999px;padding:4px 18px;font-weight:600}
+section{padding:34px 0}
+section h2{font-size:1.6rem;color:#7a5f10;text-align:center}
+section .sub{text-align:center;color:var(--grey);margin-top:-6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 2px 10px rgba(120,95,20,.06)}
+.card h3{color:#7a5f10;font-size:1.15rem}
+ul.clean{list-style:none;padding:0;margin:0}
+ul.clean li{padding:10px 0;border-bottom:1px dashed var(--line)}
+ul.clean li:last-child{border-bottom:0}
+ul.clean li::before{content:"◆";color:var(--gold);margin-inline-end:10px;font-size:.75em}
+.checker{background:#fff;border:1.5px solid var(--gold-2);border-radius:18px;padding:24px;margin-top:22px}
+.checker label{display:block;margin:14px 0 4px;font-weight:600}
+.checker input,.checker select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+.result{margin-top:18px;border-radius:12px;padding:14px 18px;display:none}
+.result.ok{display:block;background:#eef7e8;border:1px solid #b9d9a4}
+.result.no{display:block;background:#fdf0ec;border:1px solid #efc4b4}
+.note{background:var(--gold-soft);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:18px}
+.field{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.field b{display:block;color:#7a5f10}
+footer{border-top:1px solid var(--line);text-align:center;padding:28px 18px 40px;color:var(--grey)}
+footer img{width:110px;border-radius:14px;margin-bottom:10px}
+@media(max-width:560px){.nav .btn{padding:8px 16px}.hero::before,.hero::after{width:52px;height:52px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <img src="assets/rekaz-logo.jpg" alt="شعار برنامج رِكاز">
+  <div><b>برنامج رِكاز</b><span>لتأهيل طالبة العلم</span></div>
+  <div class="sp"></div>
+  <a class="btn" href="#apply">قدّمي الآن</a>
+</div></header>
+
+<div class="wrap">
+  <div class="hero">
+    <img src="assets/rekaz-logo.jpg" alt="برنامج رِكاز — Rekaz Program — لتأهيل طالبة العلم">
+    <h1>يسرّنا الإعلان عن إطلاق برنامج «رِكاز» لتأهيل طالبة العلم</h1>
+    <p>برنامج إقامي مكثف يهدف إلى بناء وتطوير النخبة من طالبات العلم، وفق منهجية علمية وتربوية متكاملة.</p>
+    <div class="badges">
+      <span class="badge">دراسة داخلية — أم درمان</span>
+      <span class="badge">المدة: شهران متواصلان</span>
+      <span class="badge">العدد المطلوب: 10 طالبات فقط</span>
+    </div>
+    <a class="btn" href="#apply">استمارة التقديم</a>
+    <a class="btn ghost" href="#conditions">شروط الالتحاق</a>
+  </div>
+
+  <section id="details">
+    <h2>تفاصيل وآلية البرنامج</h2>
+    <div class="grid">
+      <div class="card"><h3>طبيعة الدراسة</h3><p>دراسة داخلية بمقر المركز في أم درمان.</p></div>
+      <div class="card"><h3>المدة</h3><p>شهران متواصلان من التأهيل العلمي والتربوي المكثف.</p></div>
+      <div class="card"><h3>العدد المطلوب</h3><p>10 طالبات فقط، يتنافسن عبر معايير الاختيار والمفاضلة.</p></div>
+    </div>
+  </section>
+
+  <section id="conditions">
+    <h2>شروط الالتحاق بالبرنامج</h2>
+    <p class="sub">نرجو قراءة الشروط بعناية ودقة قبل التقديم</p>
+    <div class="card">
+      <ul class="clean">
+        <li>أن يكون عمر المتقدمة ما بين 20 إلى 30 سنة.</li>
+        <li>أن تكون حافظة لكتاب الله تعالى كاملًا.</li>
+        <li>أن تكون لديها سابق دراسة علمية شرعية.</li>
+        <li>التفرغ التام للبرنامج خلال فترة الشهرين.</li>
+        <li>الالتزام التام بكافة الشروط واللوائح الداخلية للمركز.</li>
+        <li>يكون التسجيل النهائي بعد القبول والمفاضلة عن طريق ولي الأمر.</li>
+      </ul>
+    </div>
+
+    <div class="checker" id="checker">
+      <h3>تحققي سريعًا من استيفائك الشروط</h3>
+      <label for="age">العمر</label>
+      <input id="age" type="number" min="10" max="80" placeholder="مثال: 24">
+      <label for="hifz">حفظ كتاب الله تعالى</label>
+      <select id="hifz"><option value="">اختاري…</option><option value="yes">حافظة للقرآن كاملًا</option><option value="no">لم أكمل الحفظ بعد</option></select>
+      <label for="study">سابق دراسة علمية شرعية</label>
+      <select id="study"><option value="">اختاري…</option><option value="yes">نعم، لديّ دراسة سابقة</option><option value="no">لا</option></select>
+      <label for="free">التفرغ التام شهرين متواصلين</label>
+      <select id="free"><option value="">اختاري…</option><option value="yes">نعم، متفرغة تمامًا</option><option value="no">لا أستطيع التفرغ التام</option></select>
+      <p style="margin-top:18px"><button class="btn" type="button" onclick="check()">تحققي</button></p>
+      <div class="result" id="result" role="status"></div>
+    </div>
+  </section>
+
+  <section id="apply">
+    <h2>طريقة التقديم</h2>
+    <p class="sub">يُقدَّم الطلب من خلال استمارة التقديم في هذا الموقع، بسيرة ذاتية مختصرة تشمل:</p>
+    <div class="fields">
+      <div class="field"><b>الاسم</b>الاسم الكامل</div>
+      <div class="field"><b>العمر</b>بالسنوات</div>
+      <div class="field"><b>السكن</b>المدينة والحي</div>
+      <div class="field"><b>الدراسة</b>المؤهل والدراسة الحالية</div>
+      <div class="field"><b>الوضع الاجتماعي</b>الحالة الاجتماعية</div>
+      <div class="field"><b>طلب العلم</b>تفاصيل طلبك للعلم، وعلى يد من طلبتِ العلم</div>
+    </div>
+    <p style="text-align:center;margin-top:26px">
+      <a class="btn" id="applyBtn" href="https://docs.google.com/forms/d/e/1FAIpQLSdrR-NGx-tyn7gWghl2BgC9N1WU7SaM96ulI58kdbwsnrCuAA/viewform" target="_blank" rel="noopener">افتحي استمارة التقديم</a>
+    </p>
+    <div style="margin-top:20px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff">
+      <iframe title="استمارة التقديم لبرنامج رِكاز" src="https://docs.google.com/forms/d/e/1FAIpQLSdrR-NGx-tyn7gWghl2BgC9N1WU7SaM96ulI58kdbwsnrCuAA/viewform?embedded=true" style="width:100%;height:1400px;border:0" loading="lazy">جارٍ تحميل الاستمارة…</iframe>
+    </div>
+    <div class="note" style="margin-top:22px">
+      <b>تنبيه هام:</b> نرجو قراءة شروط الإعلان بعناية ودقة، علمًا بأن أي تفاصيل أو إضافات غير مذكورة هنا سيتم نشرها والإعلان عنها لاحقًا.
+      شاركي الإعلان لتصل الفرصة لمن تستحقها، وبالتوفيق لجميع المتقدمات.
+    </div>
+  </section>
+</div>
+
+<footer>
+  <img src="assets/rekaz-logo.jpg" alt="شعار برنامج رِكاز">
+  <div><b>برنامج رِكاز لتأهيل طالبة العلم</b></div>
+  <div>مركز الشيخة سلوى السبكي لتحفيظ القرآن الكريم — أم درمان</div>
+</footer>
+
+<script>
+function check(){
+  var age=parseInt(document.getElementById('age').value,10);
+  var h=document.getElementById('hifz').value,
+      s=document.getElementById('study').value,
+      f=document.getElementById('free').value,
+      r=document.getElementById('result'), miss=[];
+  if(isNaN(age)||age<20||age>30) miss.push('العمر بين 20 و30 سنة');
+  if(h!=='yes') miss.push('حفظ كتاب الله تعالى كاملًا');
+  if(s!=='yes') miss.push('سابق دراسة علمية شرعية');
+  if(f!=='yes') miss.push('التفرغ التام خلال الشهرين');
+  if(miss.length===0){
+    r.className='result ok';
+    r.innerHTML='بارك الله فيكِ، تبدين مستوفية للشروط الأساسية. أكملي استمارة التقديم في الأسفل، وسيكون القبول بعد المفاضلة.';
+  }else{
+    r.className='result no';
+    r.innerHTML='الشروط التي لم تتحقق بعد: '+miss.join('، ')+'. راجعي شروط الالتحاق قبل التقديم.';
+  }
+}
+</script>
+</body>
+</html>
