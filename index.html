@@ -97,8 +97,11 @@ html[data-theme="day"] .checker h3{color:#7d0d3d}
   border-radius:16px;padding:16px 20px;box-shadow:var(--shadow);color:var(--muted)}
 .field b{display:block;color:var(--gold-2);font-family:"Amiri",serif;font-size:1.15rem}
 html[data-theme="day"] .field b{color:#7d0d3d}
-.form-frame{margin-top:24px;border:1.5px solid var(--gold);border-radius:var(--radius);overflow:hidden;background:#fff;box-shadow:var(--shadow)}
-.form-frame iframe{width:100%;height:1400px;border:0;display:block}
+.soon{margin:30px auto 0;max-width:640px;text-align:center;background:linear-gradient(160deg,var(--card2),var(--card));border:2px solid var(--gold);border-radius:var(--radius);padding:34px 24px;box-shadow:var(--shadow)}
+.soon .soon-title{font-family:"Amiri",serif;font-size:clamp(2rem,6vw,2.9rem);line-height:1.6;color:var(--gold-2);font-weight:700}
+html[data-theme="day"] .soon .soon-title{color:#7d0d3d}
+.soon p{margin:6px 0 0;color:var(--muted)}
+.btn.disabled{cursor:default;opacity:.92}
 .center{text-align:center}
 footer{border-top:1px solid var(--line);text-align:center;padding:36px 18px 46px;color:var(--muted)}
 footer .logo{width:120px;height:120px;object-fit:cover;border-radius:50%;border:2px solid var(--gold);background:#fff;margin-bottom:12px}
@@ -107,7 +110,6 @@ html[data-theme="day"] footer b{color:#7d0d3d}
 @media(max-width:560px){
   .nav{gap:8px}.nav nav{display:none}
   .hero{padding-top:36px}
-  .form-frame iframe{height:1600px}
 }
 </style>
 </head>
@@ -122,7 +124,7 @@ html[data-theme="day"] footer b{color:#7d0d3d}
     <a href="#apply">طريقة التقديم</a>
   </nav>
   <button class="theme-btn" id="themeBtn" type="button" onclick="toggleTheme()">نهاري وردي فاتح</button>
-  <a class="btn" href="#apply">قدّمي الآن</a>
+  <span class="btn disabled" aria-disabled="true">ركاز 3 – قريبًا</span>
 </div></header>
 
 <div class="wrap">
@@ -137,7 +139,7 @@ html[data-theme="day"] footer b{color:#7d0d3d}
       <span class="badge">العدد المطلوب: 10 طالبات فقط</span>
     </div>
     <div class="actions">
-      <a class="btn" href="#apply">استمارة التقديم</a>
+      <span class="btn disabled" aria-disabled="true">ركاز 3 – قريبًا</span>
       <a class="btn ghost" href="#conditions">شروط الالتحاق</a>
     </div>
   </div>
@@ -185,7 +187,9 @@ html[data-theme="day"] footer b{color:#7d0d3d}
   <section id="apply">
     <h2>طريقة التقديم</h2>
     <div class="orn">◆ ◆ ◆</div>
-    <p class="sub">يُقدَّم الطلب من خلال استمارة التقديم في هذا الموقع، بسيرة ذاتية مختصرة تشمل:</p>
+    <p class="sub">التقديم غير مفتوح حاليًا.</p>
+    <div class="soon"><div class="soon-title">ركاز 3 – قريبًا</div><p>قريبًا يُفتح التقديم لبرنامج رِكاز 3 لتأهيل طالبة العلم بإذن الله.</p></div>
+    <p class="sub" style="margin-top:28px">وعند فتح التقديم، يُقدَّم الطلب بسيرة ذاتية مختصرة تشمل:</p>
     <div class="fields">
       <div class="field"><b>الاسم</b>الاسم الكامل</div>
       <div class="field"><b>العمر</b>بالسنوات</div>
@@ -193,12 +197,6 @@ html[data-theme="day"] footer b{color:#7d0d3d}
       <div class="field"><b>الدراسة</b>المؤهل والدراسة الحالية</div>
       <div class="field"><b>الوضع الاجتماعي</b>الحالة الاجتماعية</div>
       <div class="field"><b>طلب العلم</b>تفاصيل طلبك للعلم، وعلى يد من طلبتِ العلم</div>
-    </div>
-    <p class="center" style="margin-top:30px">
-      <a class="btn" id="applyBtn" href="https://docs.google.com/forms/d/e/1FAIpQLSdrR-NGx-tyn7gWghl2BgC9N1WU7SaM96ulI58kdbwsnrCuAA/viewform" target="_blank" rel="noopener">افتحي استمارة التقديم</a>
-    </p>
-    <div class="form-frame">
-      <iframe title="استمارة التقديم لبرنامج رِكاز" src="https://docs.google.com/forms/d/e/1FAIpQLSdrR-NGx-tyn7gWghl2BgC9N1WU7SaM96ulI58kdbwsnrCuAA/viewform?embedded=true" loading="lazy">جارٍ تحميل الاستمارة…</iframe>
     </div>
     <div class="note" style="margin-top:24px">
       <b>تنبيه هام:</b> نرجو قراءة شروط الإعلان بعناية ودقة، علمًا بأن أي تفاصيل أو إضافات غير مذكورة هنا سيتم نشرها والإعلان عنها لاحقًا.
@@ -239,7 +237,7 @@ function check(){
   if(f!=='yes') miss.push('التفرغ التام خلال الشهرين');
   if(miss.length===0){
     r.className='result ok';
-    r.innerHTML='بارك الله فيكِ، تبدين مستوفية للشروط الأساسية. أكملي استمارة التقديم في الأسفل، وسيكون القبول بعد المفاضلة.';
+    r.innerHTML='بارك الله فيكِ، تبدين مستوفية للشروط الأساسية. التقديم لركاز 3 قريبًا بإذن الله، وسيكون القبول بعد المفاضلة.';
   }else{
     r.className='result no';
     r.innerHTML='الشروط التي لم تتحقق بعد: '+miss.join('، ')+'. راجعي شروط الالتحاق قبل التقديم.';
