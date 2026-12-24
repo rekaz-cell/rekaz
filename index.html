@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>برنامج رِكاز لتأهيل طالبة العلم</title>
 <meta name="description" content="برنامج رِكاز لتأهيل طالبة العلم — برنامج إقامي مكثف بمركز سلوى السبكي لتحفيظ القرآن الكريم، أم درمان.">
-<link rel="icon" href="assets/rekaz-logo.jpg">
+<link rel="icon" href="assets/rekaz-gold-transparent.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -37,7 +37,7 @@ a{color:inherit}
 .wrap{max-width:980px;margin:0 auto;padding:0 18px}
 header{position:sticky;top:0;background:var(--head-bg);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:20}
 .nav{display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
-.nav .logo{width:56px;height:56px;object-fit:cover;border-radius:50%;border:2px solid var(--gold);background:#fff}
+.nav .logo{height:74px;width:auto;object-fit:contain;background:transparent}
 .nav b{font-family:"Amiri",serif;font-size:1.3rem;color:var(--gold-2)}
 html[data-theme="day"] .nav b{color:#7d0d3d}
 .nav span{display:block;color:var(--muted);font-size:.9rem;line-height:1.5}
@@ -56,9 +56,10 @@ html[data-theme="day"] .btn.ghost{color:#7d0d3d}
 html[data-theme="day"] .theme-btn{color:#7d0d3d}
 .theme-btn:hover{background:var(--badge-bg)}
 .hero{text-align:center;padding:52px 0 36px;position:relative}
-.hero .logo-frame{display:inline-block;background:#fff;padding:14px;border-radius:28px;border:2px solid var(--gold);
-  box-shadow:var(--shadow),0 0 0 8px var(--badge-bg)}
-.hero .logo-frame img{display:block;width:min(330px,76vw);border-radius:18px}
+.hero .logo-frame{display:inline-block;background:transparent;padding:0;border:0;box-shadow:none}
+.hero .logo-frame img{display:block;width:min(250px,62vw);height:auto;object-fit:contain;background:transparent}
+.nav .logo,.hero .logo-frame img,footer .logo{filter:drop-shadow(0 2px 8px rgba(169,127,51,.35))}
+html[data-theme="night"] .nav .logo,html[data-theme="night"] .hero .logo-frame img,html[data-theme="night"] footer .logo{filter:brightness(1.35) drop-shadow(0 2px 10px rgba(212,175,95,.45))}
 .hero h1{font-size:clamp(1.8rem,5.4vw,2.7rem);margin-top:30px;color:var(--gold-2)}
 html[data-theme="day"] .hero h1{color:#7d0d3d}
 .hero p{max-width:720px;margin:0 auto 8px;color:var(--muted);font-size:1.14rem}
@@ -104,7 +105,7 @@ html[data-theme="day"] .soon .soon-title{color:#7d0d3d}
 .btn.disabled{cursor:default;opacity:.92}
 .center{text-align:center}
 footer{border-top:1px solid var(--line);text-align:center;padding:36px 18px 46px;color:var(--muted)}
-footer .logo{width:120px;height:120px;object-fit:cover;border-radius:50%;border:2px solid var(--gold);background:#fff;margin-bottom:12px}
+footer .logo{width:130px;height:auto;object-fit:contain;background:transparent;margin-bottom:12px}
 footer b{font-family:"Amiri",serif;font-size:1.25rem;color:var(--gold-2)}
 html[data-theme="day"] footer b{color:#7d0d3d}
 @media(max-width:560px){
@@ -115,7 +116,7 @@ html[data-theme="day"] footer b{color:#7d0d3d}
 </head>
 <body>
 <header><div class="wrap nav">
-  <img class="logo" src="assets/rekaz-logo.jpg" alt="شعار برنامج رِكاز">
+  <img class="logo" src="assets/rekaz-gold-transparent.png" alt="شعار برنامج رِكاز">
   <div><b>برنامج رِكاز</b><span>لتأهيل طالبة العلم</span></div>
   <div class="sp"></div>
   <nav>
@@ -129,7 +130,7 @@ html[data-theme="day"] footer b{color:#7d0d3d}
 
 <div class="wrap">
   <div class="hero">
-    <div class="logo-frame"><img src="assets/rekaz-logo.jpg" alt="برنامج رِكاز — Rekaz Program — لتأهيل طالبة العلم"></div>
+    <div class="logo-frame"><img src="assets/rekaz-gold-transparent.png" alt="برنامج رِكاز — Rekaz Program — لتأهيل طالبة العلم"></div>
     <h1>يسرّنا الإعلان عن إطلاق برنامج «رِكاز» لتأهيل طالبة العلم</h1>
     <div class="orn">◆ ◆ ◆</div>
     <p>برنامج إقامي مكثف يهدف إلى بناء وتطوير النخبة من طالبات العلم، وفق منهجية علمية وتربوية متكاملة.</p>
@@ -206,7 +207,7 @@ html[data-theme="day"] footer b{color:#7d0d3d}
 </div>
 
 <footer>
-  <img class="logo" src="assets/rekaz-logo.jpg" alt="شعار برنامج رِكاز">
+  <img class="logo" src="assets/rekaz-gold-transparent.png" alt="شعار برنامج رِكاز">
   <div><b>برنامج رِكاز لتأهيل طالبة العلم</b></div>
   <div>مركز سلوى السبكي لتحفيظ القرآن الكريم — أم درمان</div>
 </footer>
