@@ -108,6 +108,22 @@ footer{border-top:1px solid var(--line);text-align:center;padding:36px 18px 46px
 footer .logo{width:130px;height:auto;object-fit:contain;background:transparent;margin-bottom:12px}
 footer b{font-family:"Amiri",serif;font-size:1.25rem;color:var(--gold-2)}
 html[data-theme="day"] footer b{color:#7d0d3d}
+
+.grad-card{background:linear-gradient(160deg,var(--card2),var(--card));border:1.5px solid var(--gold);border-radius:var(--radius);padding:28px 24px;margin-top:26px;box-shadow:var(--shadow)}
+.grad-card h3{color:var(--gold-2);font-size:1.45rem;text-align:center}
+html[data-theme="day"] .grad-card h3{color:#7d0d3d}
+.cert-btn{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:transparent;cursor:pointer}
+.cert-btn img{display:block;width:100%;height:auto}
+.grad-words{margin-top:22px;color:var(--ink)}
+.grad-words p{margin:0 0 1em;text-align:justify}
+.grad-words[hidden]{display:none}
+.books-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:22px}
+.books-gallery button{padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:transparent;cursor:pointer}
+.books-gallery img{display:block;width:100%;height:100%;max-height:360px;object-fit:cover}
+.lightbox{position:fixed;inset:0;background:rgba(20,4,13,.92);display:none;align-items:center;justify-content:center;z-index:100;padding:18px}
+.lightbox.open{display:flex}
+.lightbox img{max-width:96vw;max-height:90vh;border-radius:12px;border:2px solid var(--gold)}
+.lightbox .close{position:absolute;top:16px;inset-inline-end:16px;background:var(--gold);color:#3a1628;border:0;border-radius:999px;width:44px;height:44px;font-size:1.3rem;cursor:pointer;font-weight:700}
 @media(max-width:560px){
   .nav{gap:8px}.nav nav{display:none}
   .hero{padding-top:36px}
@@ -123,6 +139,7 @@ html[data-theme="day"] footer b{color:#7d0d3d}
     <a href="#details">تفاصيل البرنامج</a>
     <a href="#conditions">شروط الالتحاق</a>
     <a href="#apply">طريقة التقديم</a>
+    <a href="#graduates">خريجات رِكاز</a>
   </nav>
   <button class="theme-btn" id="themeBtn" type="button" onclick="toggleTheme()">نهاري وردي فاتح</button>
   <span class="btn disabled" aria-disabled="true">ركاز 3 – قريبًا</span>
@@ -204,6 +221,41 @@ html[data-theme="day"] footer b{color:#7d0d3d}
       شاركي الإعلان لتصل الفرصة لمن تستحقها، وبالتوفيق لجميع المتقدمات.
     </div>
   </section>
+
+  <section id="graduates">
+    <h2>خريجات رِكاز</h2>
+    <div class="orn">◆ ◆ ◆</div>
+    <div class="grad-card">
+      <h3>الطالبة فاطمة الزهراء – من طالبات رِكاز</h3>
+      <button class="cert-btn" type="button" id="fatimaCertBtn" aria-expanded="false" aria-controls="fatimaWords" title="اضغطي لقراءة كلماتها">
+        <img src="assets/fatima-certificate.jpg" alt="شهادة الطالبة فاطمة الزهراء من برنامج رِكاز" loading="lazy">
+      </button>
+      <p class="center" style="margin-top:20px"><button class="btn" type="button" id="fatimaWordsBtn" aria-expanded="false" aria-controls="fatimaWords">كلمات الطالبة فاطمة الزهراء</button></p>
+      <div class="grad-words" id="fatimaWords" hidden>
+        <p>#ركاز.. رحلة لم تكن مجرد دراسة، بل كانت بناءً وأثرًا. 🌿</p>
+        <p>الحمد لله الذي بنعمته تتم الصالحات، الحمد لله الذي بلّغنا ختام هذه الرحلة المباركة، رحلة طلب العلم في ركاز.</p>
+        <p>بعض التجارب لا يمكن اختصارها في كلمات، لأنها لا تضيف إلى رصيدنا العلمي فحسب، بل تترك في نفوسنا أثرًا، وتغيّر فينا أشياء كثيرة. ومن هذه التجارب بالنسبة لي تجربتي في ركاز، تلك الرحلة في رحاب العلم الشرعي.</p>
+        <p>في ركاز عشنا رحلة علمية متدرجة، نتعلم فيها أصول ديننا، ونتفقه في أمور عقيدتنا وعباداتنا، ونزداد معرفة بأحكام شرعنا. وتعلمنا أن العلم ليس مجرد متون تُحفظ، وإنما هو عبادة ومسؤولية، وأثر ينبغي أن يظهر في سلوكنا وأخلاقنا وحياتنا.</p>
+        <p>ومن أجمل ما تميزت به هذه الرحلة أنها جمعت بين العلم والصحبة الطيبة، وبين التلقي والمذاكرة، وبين التعلم والتواصي بالخير. فكانت لنا مجالس علم، وأوقات بذل واجتهاد، ورفقة اجتمعت على غاية عظيمة: طلب العلم الشرعي.</p>
+        <p>كانت أيضًا رحلةً في التهذيب والتأدب؛ تعلمنا فيها التواضع، وحسن الخلق، ولطف المعشر، ورزانة القول، والرفق بالناس والحكمة في التعامل. وأدركنا أن العلم لا بد أن يصحبه العمل، وأن تظهر ثمرته في أخلاقنا وعباداتنا وسلوكنا، وأن تكون طالبة العلم قدوةً بما تعلمت، حاملةً للعلم برفق وبصيرة.</p>
+        <p>إننا بحاجة إلى مثل هذه البيئات العلمية التي تعين المرأة المسلمة على التفقه في دينها، وتربطها بالعلم الشرعي، وتغرس فيها معنى المسؤولية تجاه نفسها وأسرتها ومجتمعها.</p>
+        <p>ولا أستطيع أن أتحدث عن ركاز دون ذكر معلمتي الحبيبة الشيخة الدكتورة رحاب حجازي، التي لم تكتفِ بأن تعلمنا العلم، بل حرصت على أن نتأدب بآدابه، وأن نتلقى ديننا على المنهج الصحيح السليم، على نهج السلف الصالح، فكانت لنا معلمة ومربية ومرشدة. مهما قلت فلن أوفيها حقها؛ بذلت الوقت والجهد، أسأل الله أن يجزيها عنا خير الجزاء، ويبارك في علمها وعملها، ويجعل ما غرسته فينا ثوابًا وأجرًا لا ينقطع. 🤍</p>
+        <p>مشرفاتنا العزيزات، أستاذة براءة وأستاذة رماز، جزاكم الله خيرًا على متابعتكنّ واهتمامكنّ، وعلى كل ما بذلتنّه من جهد وتعاون طوال هذه الرحلة. كنتنّ جزءًا جميلًا من تجربتنا، فجزاكنّ الله عنا خير الجزاء، وبارك فيكنّ وفي جهودكنّ. 🤍</p>
+        <p>إلى رفيقات رحلتي في ركاز، 🤍</p>
+        <p>جمعني طريق العلم بصحبة طيبة! سعيدة بكل لحظة جمعتني بكنّ، وبكل موقف تقاسمنا فيه الاجتهاد والتعب، والفرح والإنجاز، كنتنّ نعم الأخوات 💜 زانتِ الرحلة بصحبتكنّ وبوجودكنّ 💜</p>
+        <p>أنصح كل من تتوق نفسها لطلب العلم الشرعي أن تغتنم فرصة التسجيل في ركاز القادم. 🤍 تجربة تستحق أن تُعاش، وخطوة مباركة في طريق العلم والقرب من الله، مع معلمة ومربية فاضلة وعلى منهج قويم. لا تترددن، وأقبلن بقلوب متعطشة للعلم، فقد كانت هذه التجربة الخطوة التي طالما احتجنا إليها، وقد نِلنا ولله الحمد والمنة.</p>
+        <p>اللهم اجعل ما تعلمناه حجة لنا لا علينا، وارزقنا الإخلاص والقبول والعمل الصالح، وأن ينفع بنا، واجعلنا من طالبات العلم العاملات به، الداعيات إليه على بصيرة.</p>
+        <p>#ركاز.. بدايةً لأثرٍ عظيم بإذن الله. 🌿</p>
+        <p>الحمد لله على تمام النعمة، والحمد لله على بلوغ الختام. 🤍</p>
+      </div>
+      <h3 style="margin-top:34px">كتب رِكاز</h3>
+      <div class="books-gallery">
+        <button type="button" class="zoom-img" data-full="assets/rekaz-books-1.jpg" aria-label="تكبير صورة كتب رِكاز الأولى"><img src="assets/rekaz-books-1.jpg" alt="كتب برنامج رِكاز" loading="lazy"></button>
+        <button type="button" class="zoom-img" data-full="assets/rekaz-books-2.jpg" aria-label="تكبير صورة كتب رِكاز الثانية"><img src="assets/rekaz-books-2.jpg" alt="متون طالب العلم في برنامج رِكاز" loading="lazy"></button>
+        <button type="button" class="zoom-img" data-full="assets/rekaz-books-3.jpg" aria-label="تكبير صورة كتب رِكاز الثالثة"><img src="assets/rekaz-books-3.jpg" alt="من كتب برنامج رِكاز" loading="lazy"></button>
+      </div>
+    </div>
+  </section>
 </div>
 
 <footer>
@@ -244,6 +296,32 @@ function check(){
     r.innerHTML='الشروط التي لم تتحقق بعد: '+miss.join('، ')+'. راجعي شروط الالتحاق قبل التقديم.';
   }
 }
+</script>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="صورة مكبرة">
+  <button class="close" type="button" id="lightboxClose" aria-label="إغلاق">×</button>
+  <img id="lightboxImg" src="" alt="صورة مكبرة من كتب رِكاز">
+</div>
+<script>
+(function(){
+  var words=document.getElementById('fatimaWords');
+  var btns=[document.getElementById('fatimaCertBtn'),document.getElementById('fatimaWordsBtn')];
+  function toggleWords(){
+    var open=words.hidden;
+    words.hidden=!open;
+    btns.forEach(function(b){if(b)b.setAttribute('aria-expanded',open?'true':'false');});
+    if(open)words.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  btns.forEach(function(b){if(b)b.addEventListener('click',toggleWords);});
+  var lb=document.getElementById('lightbox'), img=document.getElementById('lightboxImg');
+  document.querySelectorAll('.zoom-img').forEach(function(b){
+    b.addEventListener('click',function(){img.src=b.getAttribute('data-full');lb.classList.add('open');});
+  });
+  function closeLb(){lb.classList.remove('open');img.src='';}
+  document.getElementById('lightboxClose').addEventListener('click',closeLb);
+  lb.addEventListener('click',function(e){if(e.target===lb)closeLb();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLb();});
+})();
 </script>
 </body>
 </html>
