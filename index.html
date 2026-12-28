@@ -117,6 +117,14 @@ html[data-theme="day"] .grad-card h3{color:#7d0d3d}
 .grad-words{margin-top:22px;color:var(--ink)}
 .grad-words p{margin:0 0 1em;text-align:justify}
 .grad-words[hidden]{display:none}
+.cover-btn{display:block;width:min(640px,100%);margin:0 auto;padding:0;border:2px solid var(--gold);border-radius:16px;overflow:hidden;background:transparent;cursor:pointer;box-shadow:var(--shadow);transition:transform .25s ease,filter .25s ease}
+.cover-btn:hover{transform:translateY(-3px);filter:brightness(1.07)}
+.cover-btn img{display:block;width:100%;height:auto}
+.thanks-cert{margin-top:22px;text-align:center;animation:certOpen .45s ease}
+.thanks-cert[hidden]{display:none}
+.thanks-cert button{padding:0;border:2px solid var(--gold);border-radius:16px;overflow:hidden;background:#fff;cursor:zoom-in;box-shadow:var(--shadow);max-width:min(560px,100%)}
+.thanks-cert img{display:block;width:100%;height:auto}
+@keyframes certOpen{from{opacity:0;transform:translateY(-14px) scale(.98)}to{opacity:1;transform:none}}
 .books-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:22px}
 .books-gallery button{padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:transparent;cursor:pointer}
 .books-gallery img{display:block;width:100%;height:100%;max-height:360px;object-fit:cover}
@@ -270,6 +278,16 @@ html[data-theme="day"] .grad-card h3{color:#7d0d3d}
         <p>#ركاز.. بدايةً لأثرٍ عظيم بإذن الله. 🌿</p>
         <p>الحمد لله على تمام النعمة، والحمد لله على بلوغ الختام. 🤍</p>
       </div>
+      <h3 style="margin-top:34px">شهادة شكر وتقدير – مشاعل الرشيدي</h3>
+      <button class="cover-btn" type="button" id="mashaelCoverBtn" aria-expanded="false" aria-controls="mashaelCert" title="اضغطي لفتح الشهادة">
+        <img src="assets/certificate-cover.jpg" alt="غلاف شهادة خشبي عنابي بزخارف ذهبية مكتوب عليه شهادة – اضغطي لفتح شهادة شكر مشاعل الرشيدي" loading="lazy">
+      </button>
+      <p class="center" style="margin-top:20px"><button class="btn" type="button" id="mashaelOpenBtn" aria-expanded="false" aria-controls="mashaelCert">افتحي الشهادة</button></p>
+      <div class="thanks-cert" id="mashaelCert" hidden>
+        <button type="button" class="zoom-img" data-full="assets/mashael-thanks.jpg" aria-label="تكبير شهادة شكر وتقدير مشاعل الرشيدي">
+          <img src="assets/mashael-thanks.jpg" alt="شهادة شكر وتقدير لمشاعل الرشيدي من مركز سلوى السبكي وبرنامج رِكاز" loading="lazy">
+        </button>
+      </div>
       <h3 style="margin-top:34px">كتب رِكاز</h3>
       <div class="books-gallery">
         <button type="button" class="zoom-img" data-full="assets/rekaz-books-1.jpg" aria-label="تكبير صورة كتب رِكاز الأولى"><img src="assets/rekaz-books-1.jpg" alt="كتب برنامج رِكاز" loading="lazy"></button>
@@ -337,6 +355,17 @@ function check(){
     }
     btns.forEach(function(b){if(b)b.addEventListener('click',toggleWords);});
   });
+  var mCert=document.getElementById('mashaelCert'),
+      mBtns=[document.getElementById('mashaelCoverBtn'),document.getElementById('mashaelOpenBtn')],
+      mOpenBtn=document.getElementById('mashaelOpenBtn');
+  function toggleMashael(){
+    var open=mCert.hidden;
+    mCert.hidden=!open;
+    mBtns.forEach(function(b){if(b)b.setAttribute('aria-expanded',open?'true':'false');});
+    if(mOpenBtn)mOpenBtn.textContent=open?'أغلقي الشهادة':'افتحي الشهادة';
+    if(open)mCert.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  mBtns.forEach(function(b){if(b)b.addEventListener('click',toggleMashael);});
   var lb=document.getElementById('lightbox'), img=document.getElementById('lightboxImg');
   document.querySelectorAll('.zoom-img').forEach(function(b){
     b.addEventListener('click',function(){img.src=b.getAttribute('data-full');lb.classList.add('open');});
